@@ -200,20 +200,23 @@ frappe.ui.form.PrintView = class PrintView extends frappe.ui.form.PrintView {
 			"printer"
 		);
 
+		// v15 does not have these lucide icons
+		const is_v15 = cint(frappe.boot.versions.frappe.split(".")[0]) < 16;
+
 		this.full_page_btn = this.page.add_button(
 			__("Full Page"),
 			() => this.render_page("/printview?"),
 			{
-				icon: "fullscreen",
+				icon: is_v15 ? "full-page" : "fullscreen",
 			}
 		);
 
 		this.pdf_btn = this.page.add_button(__("PDF"), () => this.render_pdf(), {
-			icon: "file-text",
+			icon: is_v15 ? "small-file" : "file-text",
 		});
 
 		this.refresh_btn = this.page.add_button(__("Refresh"), () => this.refresh_print_format(), {
-			icon: "refresh-cw",
+			icon: is_v15 ? "refresh" : "refresh-cw",
 		});
 
 		this.page.add_action_icon(
